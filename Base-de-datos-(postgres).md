@@ -1,6 +1,4 @@
-# Base de datos (postgres)
-
-## Tarea
+# Tarea
 
 Es la unidad mínima de trabajo de la importación. Está representada por la geometría de un área delimitadora. Tiene asociado un archivo conteniendo las direcciones y edificios a importar.
 
@@ -25,7 +23,7 @@ Estos son sus principales atributos.
 
 Los bloqueos impuestos por los usuarios tendrán un tiempo de caducidad.
 
-## Usuario
+# Usuario
 
 Los usuarios se identifican usando su cuenta de OSM. El acceso es mediante OAuth y no se almacenan contraseñas.
 
@@ -37,7 +35,7 @@ Los usuarios tendrían un nivel de edición que comienza en principiante y se va
 
 TODO: Existe el requisito de usar una cuenta secundaria dedicada para la importación. Hay que decidir si se indica con una nota al descargar el archivo o si se fuerza a usar para acceder a la web. En ese caso, el nombre de usuario debería contener las palabras 'import' o 'catastro'. Si no contiene esas palabras después del primer inicio de sesión se forzaría un segundo inicio de sesión.
 
-## Proyecto
+# Proyecto
 
 En el visor no es necesario definir proyectos, como en el gestor de tareas, pero los usuarios querrán poder visualizar y acceder a estadísticas para zonas delimitadas. Estas zonas serían como mínimo los municipios, ya que es la unidad en que vienen y se convierten los datos ATOM y ya está indicado en los datos de las tareas.
 
