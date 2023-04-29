@@ -1,5 +1,15 @@
+# Ayuda
+
+URL: /help
+Menú: Aprende
+
+Página de aterrizaje para usuarios no registrados y usuarios registrados que no hayan completado el tutorial.
+Sería una adaptación del contenido de la [guía de importación](https://openstreetmap.es/catastro) en formato tutorial interactivo con enlaces a los vídeos y pidiendo que el usuario complete algunas acciones (registro con cuenta de importación) y preguntas.
+
 # Index
 
+URL: /
+Menú: Explora
 Prototipo (hacer zoom sobre Madrid): https://visor-catastro.cartobase.es/
 
 ## Barra de navegación
@@ -109,7 +119,3 @@ Con el mecanismo Oauth, la autenticación se hace en una url externa openstreetm
 
 TODO: hay que estudiar si abrirla en una ventana aparte (_blank como en tasking manager) o redirección (como en cat.cartobase.es).
 Ver en base de datos la nota sobre pedir cuenta de importación.
-
-# Ayuda
-
-Documentación del uso de la herramienta.
