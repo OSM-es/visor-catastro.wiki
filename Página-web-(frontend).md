@@ -113,9 +113,30 @@ La misma interfaz que Index. En el panel de información la lista de calles, en 
 
 TODO: Pensar como manejar conflictos por dos usuarios revisando la misma calle.
 
-# Autenticación
+# Autorización
 
-Con el mecanismo Oauth, la autenticación se hace en una url externa openstreetmap.org/login.
+El flujo de autorización es complejo. Estas son unas notas para recordarlo.
 
-TODO: hay que estudiar si abrirla en una ventana aparte (_blank como en tasking manager) o redirección (como en cat.cartobase.es).
+Se inicia cuando el usuario hace clic en el botón Iniciar sesión. Se abre una ventana nueva con la url api/login.
+
+La entrada api/authorize hace una redirección a openstreetmap.org/oauth2/authorize pasando el identificador de la aplicación OSM_CLIENT_ID.
+
+Si no ha iniciado sesión se redirige a openstreetmap.org/login para hacerlo.
+
+De vuelta en oauth2/authorize se pide al usuario autorización para la aplicación. Cuando se concede, se redirige a api/authorize y se pasa un código por parámetro. El código, si el secreto OSM_CLIENT_SECRET es correcto, permite obtener un token de autorización.
+
+Con el token se hace una llamada a la api de OSM para obtener user/details.json. Al token se le añade una fecha de expiración, se firma con la clave secreta de Flask y se pone como una cookie en la respuesta. Los datos del usuario se guardan en la sesión, que también es una cookie firmada por Flask. Finalmente, se redirige a /auth.
+
+En /auth, se cierra la ventana de login y se comunica a la ventana que la abrió (opener) que finalizó la operación enviando un evento click con el detalle '/auth' al botón de Iniciar sesión.
+
+El método manejador, al detectar el detalle '/auth', ejecuta invalidateAll para que sveltekit vuelva a ejecutar los métodos load que cargan los datos de la ruta.
+
+Para todas las rutas, lo primero que se ejecuta es la función handle de hooks.server.js. Esta función recibe en el parámetro event los datos de la petición y en el parámetro resolve una función para obtener la respuesta. Hace una llamada a /api/user para obtener el usuario actual y lo pasa en la respuesta en locals.
+
+La llamada /api/user devuelve los datos del usuario si están en la sesión o nulo si no.
+
+Lo siguiente que se ejecuta en la ruta es el código del lado servidor. Por ejemplo, para la cabecera, +layout.server.js. La función load devuelve los datos del usuario y los recibe el layout en la propiedad data.
+
+Al hacer click en cerrar sesión, se hace una llamada a /api/logout para quitar los datos del usuario de la sesión
+
 Ver en base de datos la nota sobre pedir cuenta de importación.
