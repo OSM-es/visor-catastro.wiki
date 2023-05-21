@@ -29,7 +29,12 @@ Los usuarios se identifican usando su cuenta de OSM. El acceso es mediante OAuth
 
 Convendría que el usuario añada su correo electrónico para notificaciones. TODO: para casos urgentes que no exista correo, estudiar si se puede usar la api OSM para mandar mensajes.
 
-Los usuarios tendrán un 'role' de sólo lectura (para banear a usuarios que incumplan las normas de importación), editor o administrador (para tareas a determinar, entre ellas asignar roles).
+Podría haber distintos roles de usuario:
+- Sólo lectura: para banear a usuarios que incumplan las normas de importación.
+- Aprendiz: No ha hecho el tutorial, no puede editar (quizá las calles si). En el tutorial se pregunta por las cuentas principal y de importación para vincularlas.
+- Editor: Ha hecho el tutorial, puede editar.
+- Validador: Cuando lleve un número determinado de ediciones o lo asigne un administrador
+- Administrador: Puede entrar en las páginas de administración. Cuando lo asigne otro administrador.
 
 Los usuarios tendrían un nivel de edición que comienza en principiante y se va incrementando según se hacen ediciones. TODO: Determinar si se limitan las tareas complicadas a los usuarios principiantes o sólo se hacen recomendaciones.
 
