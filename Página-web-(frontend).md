@@ -1,20 +1,27 @@
-# Ayuda
-
-URL: /help
-Menú: Aprende
-
-Página de aterrizaje para usuarios no registrados y usuarios registrados que no hayan completado el tutorial.
-Sería una adaptación del contenido de la [guía de importación](https://openstreetmap.es/catastro) en formato tutorial interactivo con enlaces a los vídeos y pidiendo que el usuario complete algunas acciones (registro con cuenta de importación) y preguntas.
-
-# Index
+# Home
 
 URL: /
+Menú: No. Enlace en el logo/brand de la barra de navegación.
+
+Página de aterrizaje para usuarios no registrados. Redirigir a usuarios registrados hacia tutorial (si no lo ha hecho) o mapa.
+
+# Ayuda
+
+URL: /learn
+Menú: Aprende
+
+En desarrollo ([#9](https://github.com/OSM-es/visor-catastro/issues/9))
+Sería una adaptación del contenido de la [guía de importación](https://openstreetmap.es/catastro) en formato tutorial interactivo con enlaces a los vídeos y pidiendo que el usuario complete algunas acciones (registro con cuenta de importación) y preguntas.
+
+# Mapa
+
+URL: /explore
 Menú: Explora
 Prototipo (hacer zoom sobre Madrid): https://visor-catastro.cartobase.es/
 
 ## Barra de navegación
 
-TODO: No implementada. Incluiría 
+Implementada ([#6](https://github.com/OSM-es/visor-catastro/issues/6)). Incluiría 
 
 * logo (https://cat.cartobase.es/img/logo.c0537e58.svg), 
 * título: visor-catastro
@@ -22,7 +29,7 @@ TODO: No implementada. Incluiría
 
 ## Búsqueda
 
-Cuadro de texto para buscar proyectos/localidades. TODO: Podría estar en la barra de navegación, en el mapa o en el panel de información.
+Cuadro de texto para buscar proyectos/localidades. TODO: Podría estar en el panel de información.
 
 ## Mapa
 
@@ -30,13 +37,15 @@ Se extiende al 100% de la anchura  y altura de la ventana (menos la barra de nav
 
 Herramientas: Implementadas dos, aumentar zoom (+) y disminuir zoom (-).
 
-TODO: Añadir colores según estado de la tarea.
+TODO: Añadir colores según estado de la tarea. Desarrollo ([#7](https://github.com/OSM-es/visor-catastro/issues/7))
 
 TODO: En los niveles más bajos, donde las tareas son demasiado pequeñas para representarlas, hay dos opciones.
 
 a) Se puede usar un complemento para agregar nubes de puntos como [supercluster](https://blog.mapbox.com/clustering-millions-of-points-on-a-map-with-supercluster-272046ec5c97) con el número de tareas (similar al explorador de proyectos del tasking manager). 
 
 b) Se pueden usar los proyectos con un número representativo (número de tareas o porcentaje completado). Según se amplia zoom se va pasando de visualizar proyectos por comunidades autónomas, a provincias, municipios, distritos o barrios.
+
+Desarrollo ([#10](https://github.com/OSM-es/visor-catastro/issues/10))
 
 TODO: Al hacer clic en un proyecto, se muestran las tareas sólo de ese proyecto y  en el panel de información sus estadísticas.
 
@@ -114,6 +123,8 @@ La misma interfaz que Index. En el panel de información la lista de calles, en 
 TODO: Pensar como manejar conflictos por dos usuarios revisando la misma calle.
 
 # Autorización
+
+Implementado ([#5](https://github.com/OSM-es/visor-catastro/issues/5)).
 
 El flujo de autorización es complejo. Estas son unas notas para recordarlo.
 
