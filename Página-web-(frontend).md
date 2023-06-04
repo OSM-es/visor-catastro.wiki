@@ -10,8 +10,7 @@ Página de aterrizaje para usuarios no registrados. Redirigir a usuarios registr
 URL: /learn
 Menú: Aprende
 
-En desarrollo ([#9](https://github.com/OSM-es/visor-catastro/issues/9))
-Sería una adaptación del contenido de la [guía de importación](https://openstreetmap.es/catastro) en formato tutorial interactivo con enlaces a los vídeos y pidiendo que el usuario complete algunas acciones (registro con cuenta de importación) y preguntas.
+Adaptación del contenido de la [guía de importación](https://openstreetmap.es/catastro) en formato tutorial interactivo con enlaces a los vídeos y pidiendo que el usuario complete algunas acciones (registro con cuenta de importación) y preguntas. Desarrollado parcialmente ([#9](https://github.com/OSM-es/visor-catastro/issues/9))
 
 # Mapa
 
@@ -138,7 +137,7 @@ De vuelta en oauth2/authorize se pide al usuario autorización para la aplicaci�
 
 Con el token se hace una llamada a la api de OSM para obtener user/details.json. Al token se le añade una fecha de expiración, se firma (JWT) con la clave secreta de Flask y se añade a los datos del usuario. Los datos del usuario se guardan en la sesión, que es una cookie firmada por Flask. Finalmente, se redirige a /auth.
 
-En /auth, se cierra la ventana de login y se comunica a la ventana que la abrió (opener) que finalizó la operación enviando un evento click con el detalle '/auth' al botón de Iniciar sesión.
+En /auth, se cierra la ventana de login y se comunica a la ventana que la abrió (opener) que finalizó la operación enviando un evento a la página original para recargar los datos del usuario.
 
 El método manejador, al detectar el detalle '/auth', ejecuta invalidate para que sveltekit vuelva a recargar los datos del usuario.
 
