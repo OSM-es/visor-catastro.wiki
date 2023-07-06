@@ -1,27 +1,10 @@
 # Tarea
 
-Es la unidad mínima de trabajo de la importación. Está representada por la geometría de un área delimitadora. Tiene asociado un archivo conteniendo las direcciones y edificios a importar.
+Ver [backend/models/task.py](https://github.com/OSM-es/visor-catastro/blob/main/backend/models/task.py)
 
-Se corresponde con una parcela catastral pero no existe una relación uno a uno. El programa de conversión, para intentar mantener una dificultad uniforme, agrupa en una tarea algunas parcelas adyacentes pequeñas, mientras que intenta dividir las parcelas más grandes. La limitación es que los edificios con paredes colindantes se mantienen en la misma tarea.
+# Calle
 
-Estos son sus principales atributos.
-* *muncode* es el código de Catastro del municipio. Coincide en ocasiones con el código postal o código INE, pero no siempre.
-* *localId* es un identificador único asignado por el programa conversor a partir de la referencia catastral de la parcela. No es inmutable por que las parcelas pueden segregarse o agregarse.
-* *type* Urbana / Rústica
-* *parts* número de partes de edificio (secciones diferenciadas por número de alturas). Es un indicador de la dificultad de la tarea y se puede traducir de forma automática en una escala de dificultad fácil/media/alta.
-* *task_status*:
-  + _READY_FOR_ADDRESSES_ disponible para revisar los nombres de las calles
-  + _LOCKED_FOR_ADDRESSES_ un usuario está revisando los nombres de las calles
-  + _READY_FOR_MAPPING_ el archivo está listo para importar
-  + _LOCKED_FOR_MAPPING_ un usuario ha descargado el archivo
-  + _MAPPED_ el usuario terminó de importar
-  + _LOCKED_FOR_VALIDATION_ un usuario está validando la tarea
-  + _VALIDATED_ un usuario ha dado la tarea por buena
-  + _INVALIDATED_ un usuario da una validación negativa, hace falta mapeo adicional.
-  + _BLOCKED_BY_SYSTEM_ bloqueado para actualización.
-  + _NEED_UPDATE_ Se ha producido una actualización de Catastro, hay cambios que es necesario mapear.
-
-Los bloqueos impuestos por los usuarios tendrán un tiempo de caducidad.
+Hay que comprobar la traducción de nombres de calle en Catastro a OSM. El programa registra los nombres de calle de cada municipio a partir de la salida de la conversión por CatAtom2OSM. Antes de poder importar una tarea hay que comprobar los nombres de las calles de las direcciones que aparezcan en ella. Al descargar el archivo, se sustituyen los que sea necesario.
 
 # Usuario
 
@@ -38,7 +21,7 @@ Podría haber distintos roles de usuario:
 
 Los usuarios tendrían un nivel de edición que comienza en principiante y se va incrementando según se hacen ediciones. TODO: Determinar si se limitan las tareas complicadas a los usuarios principiantes o sólo se hacen recomendaciones.
 
-TODO: Existe el requisito de usar una cuenta secundaria dedicada para la importación. Hay que decidir si se indica con una nota al descargar el archivo o si se fuerza a usar para acceder a la web. En ese caso, el nombre de usuario debería contener las palabras 'import' o 'catastro'. Si no contiene esas palabras después del primer inicio de sesión se forzaría un segundo inicio de sesión.
+El requisito de usar una cuenta secundaria dedicada para la importación está controlado por el tutorial de ayuda. El nombre de usuario debe contener las palabras 'import' o 'catastro'. Si no, se solicita vincular con un segundo inicio de sesión.
 
 # Proyecto
 
