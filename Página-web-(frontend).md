@@ -16,7 +16,7 @@ Adaptación del contenido de la [guía de importación](https://openstreetmap.es
 
 URL: /explore
 Menú: Explora
-Prototipo (hacer zoom sobre Madrid): https://visor-catastro.cartobase.es/
+Prototipo (ya probado para toda España): https://visor-catastro.cartobase.es/
 
 ## Barra de navegación
 
@@ -24,19 +24,19 @@ Implementada ([#6](https://github.com/OSM-es/visor-catastro/issues/6)). Incluir�
 
 * logo (https://cat.cartobase.es/img/logo.c0537e58.svg), 
 * título: visor-catastro
-* menús: Iniciar sesión/perfil de usuario, ayuda
+* menús:
+  * centro: Aprender Explora
+  * Derecha Iniciar sesión/ajustes de usuario
 
 ## Búsqueda
 
-Cuadro de texto para buscar proyectos/localidades. TODO: Podría estar en el panel de información.
+Cuadro de texto para buscar proyectos/localidades. TODO: Podría estar en el panel de información o en el menú superior.
 
 ## Mapa
 
-Se extiende al 100% de la anchura  y altura de la ventana (menos la barra de navegación). Actualmente visualiza las tareas haciendo zoom a niveles altos. 
+Se extiende al 100% de la anchura  y altura de la ventana (menos la barra de navegación y panel lateral). Actualmente visualiza provincias, municipios y las tareas según zoom. 
 
-Herramientas: Implementadas dos, aumentar zoom (+) y disminuir zoom (-).
-
-TODO: Añadir colores según estado de la tarea. Desarrollo ([#7](https://github.com/OSM-es/visor-catastro/issues/7))
+Colores de tarea según estado. Implementado ([#7](https://github.com/OSM-es/visor-catastro/issues/7))
 
 TODO: En los niveles más bajos, donde las tareas son demasiado pequeñas para representarlas, hay dos opciones.
 
