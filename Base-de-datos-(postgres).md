@@ -4,7 +4,7 @@ Ver [backend/models/task.py](https://github.com/OSM-es/visor-catastro/blob/main/
 
 # Calle
 
-Hay que comprobar la traducción de nombres de calle en Catastro a OSM. El programa registra los nombres de calle de cada municipio a partir de la salida de la conversión por CatAtom2OSM. Antes de poder importar una tarea hay que comprobar los nombres de las calles de las direcciones que aparezcan en ella. Al descargar el archivo, se sustituyen los que sea necesario.
+Ver [backend/models/street.py](https://github.com/OSM-es/visor-catastro/blob/main/backend/models/street.py)
 
 # Usuario
 
